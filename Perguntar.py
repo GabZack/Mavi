@@ -5,6 +5,8 @@ import os
 
 load_dotenv()
 cliente = Groq()
+with open("prompt.txt", "r", encoding="utf-8") as arquivo:
+    regras = arquivo.read()
 
 def limpar(limpeza):
     limpeza = limpeza.replace("*","")
@@ -15,7 +17,7 @@ def perguntar(frase):
     if frase != "":
         resposta = cliente.chat.completions.create(
             model="openai/gpt-oss-20b",
-            messages=[{"role": "system", "content": os.getenv("regras")},
+            messages=[{"role": "system", "content": regras},
                     {"role": "user", "content": frase}
                         ],
             tools=[ 
