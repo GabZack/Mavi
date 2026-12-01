@@ -3,4 +3,9 @@ import Falar
 import Perguntar
 
 if __name__ == "__main__":
-    Falar.falar(texto=Perguntar.perguntar(Ouvir.ouvir_microfone()))
+    while True:
+        text = Ouvir.ouvir_microfone()
+        Falar.falar(texto=Perguntar.perguntar(text))
+        if "desligar" in text:
+            text = ""
+            break
