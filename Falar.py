@@ -1,4 +1,5 @@
 import pyttsx3
+import winsound
 
 def falar(texto):
     local = ""
@@ -11,5 +12,9 @@ def falar(texto):
     init.say(texto)
     init.runAndWait()
 
+def som():
+    winsound.PlaySound("sons/bip.wav" ,  winsound.SND_FILENAME)
+
 if __name__ == "__main__":
     falar(texto="Olá, eu sou a Mavi, sua assistente virtual.")
+    som()
