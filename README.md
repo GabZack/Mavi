@@ -6,9 +6,11 @@ Mavi is a voice assistant written in Python. It listens to what you say, asks Gr
 
 ## How it works
 
-1. Your speech is converted to text by Google's speech recognition.
-2. The text is sent to Groq, which answers (it can search the internet).
-3. The answer is cleaned and read out loud with a Portuguese (Brazil) Windows voice.
+1. When you run `Mavi.py`, Mavi starts asleep and listens to everything that is said.
+2. Mavi wakes up when you say "Mavi" and plays a beep.
+3. Your speech is converted to text by Google's speech recognition.
+4. The text is sent to Groq, which answers (it can search the internet).
+5. The answer is cleaned and read out loud with a Portuguese (Brazil) Windows voice.
 
 Everything you say is sent to Google, and the question is sent to Groq, so an internet connection is required.
 
@@ -16,9 +18,25 @@ Everything you say is sent to Google, and the question is sent to Groq, so an in
 
 1. Install Python 3.13.
 2. Install the dependencies: `pip install -r requirements.txt`
-3. Create a `.env` file with two variables:
+3. Create a `.env` file with one variable:
    - `GROQ_API_KEY`: your Groq API key.
-   - `regras`: the rules the assistant follows when answering (for example: short answers, in Brazilian Portuguese, as if reading out loud).
-4. Make sure a Portuguese (Brazil) voice, such as Microsoft Maria, is installed in Windows.
+4. `prompt.txt` holds the rules sent to Groq, and you can edit it freely.
+5. Make sure a Portuguese (Brazil) voice, such as Microsoft Maria, is installed in Windows.
 
 ## Run
+
+1. Run `python Mavi.py`.
+2. There are two ways to talk to Mavi:
+   - Say "Mavi", wait for the beep, and ask.
+   - Say "Mavi" and your request in the same sentence.
+3. To turn Mavi off, say "Mavi, desligar".
+
+## Planned
+
+1. A wake word system that respects privacy.
+2. Commands on the computer, e.g. "Mavi, open YouTube".
+3. A history of messages.
+
+## Credits
+
+- `bip.wav`: "UIAlert_Notification lasolisa 4" (ID 2066), from BigSoundBank.com, CC0.
