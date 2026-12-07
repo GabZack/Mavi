@@ -5,9 +5,6 @@ def ouvir_microfone():
             try:
                 with sr.Microphone() as source:
                     recognizer.adjust_for_ambient_noise(source)
-
-                    print("Teste:")
-
                     fala = recognizer.listen(source)
                 
                 
