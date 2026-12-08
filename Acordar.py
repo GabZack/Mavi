@@ -2,7 +2,7 @@ import Ouvir
 
 def acordar():
     while True:
-        bruto = Ouvir.ouvir_microfone()
+        bruto = Ouvir.ouvir_microfone(liberar=False)
         if bruto.startswith("mavi"):
             break
 

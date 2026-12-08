@@ -8,7 +8,7 @@ if __name__ == "__main__":
         pedido_bruto = Acordar.acordar()
         if pedido_bruto == "mavi":
             Falar.som()
-            pedido_bruto = Ouvir.ouvir_microfone()
+            pedido_bruto = Ouvir.ouvir_microfone(liberar=True)
         if "desligar" in pedido_bruto:
             break
         Falar.falar(texto=Perguntar.perguntar(pedido_bruto))
