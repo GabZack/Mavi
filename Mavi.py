@@ -6,9 +6,10 @@ import Acordar
 if __name__ == "__main__":
     while True:
         pedido_bruto = Acordar.acordar()
-        if pedido_bruto == "mavi":
+        if pedido_bruto.startswith("mavi"):
             Falar.som()
-            pedido_bruto = Ouvir.ouvir_microfone(liberar=True)
+            if pedido_bruto == "mavi":
+                pedido_bruto = Ouvir.ouvir_microfone(liberar=True)
         if "desligar" in pedido_bruto:
             break
         Falar.falar(texto=Perguntar.perguntar(pedido_bruto))
