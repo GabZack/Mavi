@@ -14,6 +14,8 @@ Mavi is a voice assistant written in Python. It listens to what you say, asks Gr
 
 Everything you say is sent to Google, and the question is sent to Groq, so an internet connection is required.
 
+![Mavi workflow diagram](imagens/diagrama.png)
+
 ## Setup
 
 1. Install Python 3.13.
