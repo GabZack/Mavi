@@ -7,14 +7,17 @@ def falar(texto):
     for i in init.getProperty("voices"):
         if "Portuguese" in i.name or "Brazil" in i.name or "Brasil" in i.name:
             local = i.id
-    
-    init.setProperty("voice", local) 
-    init.say(texto)
-    init.runAndWait()
+    if local == "":
+        print("Não foi possível achar uma voz em português, para rodar Mavi" \
+        " por favor, baixe uma")
+    else:
+        init.setProperty("voice", local) 
+        init.say(texto)
+        init.runAndWait()
 
 def som():
     winsound.PlaySound("sons/bip.wav" ,  winsound.SND_FILENAME)
 
 if __name__ == "__main__":
-    falar(texto="Olá, eu sou a Mavi, sua assistente virtual.")
+    falar(texto="Ola. eu sou a mavi, sua assistente virtual")
     som()
