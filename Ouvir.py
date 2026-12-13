@@ -14,10 +14,10 @@ def ouvir_microfone(liberar):
                     print(frase)
                     return frase
                 except sr.UnknownValueError:
-                    if liberar  == True:
+                    if liberar:
                         Falar.falar(texto="Não entendi o que você falou, por favor repita!")
             except sr.RequestError:
-                if liberar  == True:
+                if liberar:
                     Falar.falar(texto="Ops, Houve um problema no google, Por favor, tente novamente mais tarde")
                 return ""
 
