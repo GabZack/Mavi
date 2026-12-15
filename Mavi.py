@@ -10,7 +10,7 @@ if __name__ == "__main__":
             Falar.som()
             if pedido_bruto == "mavi":
                 pedido_bruto = Ouvir.ouvir_microfone(liberar=True)
-        if "desligar" in pedido_bruto:
+        if pedido_bruto == "mavi desligar" or pedido_bruto == "desligar":
             break
         Falar.falar(texto=Perguntar.perguntar(pedido_bruto))
 
