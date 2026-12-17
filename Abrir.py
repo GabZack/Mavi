@@ -2,10 +2,8 @@ import os
 
 appdata = os.getenv("APPDATA")
 caminho_todo_appdata = os.path.join(appdata ,"Microsoft","Windows","Start Menu","Programs")
-itens_appdata = os.listdir(caminho_todo_appdata)
 programdata = os.getenv("PROGRAMDATA")
 caminho_todo_programdata =os.path.join(programdata ,"Microsoft","Windows","Start Menu","Programs")
-itens_programdata = os.listdir(caminho_todo_programdata)
 datas = [caminho_todo_programdata , caminho_todo_appdata]
 def abrir(acesso):
     acesso = acesso.lower()
