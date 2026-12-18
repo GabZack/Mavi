@@ -23,10 +23,13 @@ def abrir(acesso):
                     abriu = True
     if abriu == False:
         acesso = acesso.replace(" ","+")
-        webbrowser.open("https://www.google.com/search?q=" +acesso)
+        webbrowser.open(
+            "https://duckduckgo.com/?q=!"
+            +acesso
+        )
 
 
 
 
 if __name__ == "__main__":
-    abrir(acesso="Visual")
+    abrir(acesso="mercado livre")
