@@ -24,7 +24,7 @@ def abrir(acesso):
     if abriu == False:
         acesso = acesso.replace(" ","+")
         webbrowser.open(
-            "https://duckduckgo.com/?q=!"
+            "https://duckduckgo.com/?q=! "
             +acesso
         )
 
@@ -32,4 +32,4 @@ def abrir(acesso):
 
 
 if __name__ == "__main__":
-    abrir(acesso="mercado livre")
+    abrir(acesso="git hub")
