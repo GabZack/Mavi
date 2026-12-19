@@ -7,6 +7,8 @@ programdata = os.getenv("PROGRAMDATA")
 caminho_todo_programdata =os.path.join(programdata ,"Microsoft","Windows","Start Menu","Programs")
 datas = [caminho_todo_programdata , caminho_todo_appdata]
 def abrir(acesso):
+    programas_nomes = []
+    programas_caminho = []
     abriu = False
     acesso = acesso.lower()
     for data in datas:
@@ -15,12 +17,21 @@ def abrir(acesso):
                 pasta =os.listdir(os.path.join(data, item))
                 for arquivo in pasta:
                     if acesso in arquivo.lower():
-                        os.startfile(os.path.join(data,item, arquivo))
+                        programas_nomes.append(arquivo.lower())
+                        caminho_pasta = os.path.join(data,item,arquivo)
+                        programas_caminho.append(caminho_pasta)
                         abriu = True
             else:
                 if acesso in item.lower():
-                    os.startfile(os.path.join(data, item))
+                    programas_nomes.append(item.lower())
+                    caminho_nao_pasta = os.path.join(data,item)
+                    programas_caminho.append(caminho_nao_pasta)
                     abriu = True
+    if abriu:
+        menor = min(programas_nomes, key = len)
+        posiçao_menor = programas_nomes.index(menor)
+        os.startfile(programas_caminho[posiçao_menor])
+    
     if abriu == False:
         acesso = acesso.replace(" ","+")
         webbrowser.open(
@@ -32,4 +43,4 @@ def abrir(acesso):
 
 
 if __name__ == "__main__":
-    abrir(acesso="git hub")
+    abrir(acesso="opera")
