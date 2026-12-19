@@ -5,6 +5,7 @@ def ouvir_microfone(liberar):
     while True:
         try:
             with sr.Microphone() as source:
+                print("Pode falar:")
                 recognizer.adjust_for_ambient_noise(source)
                 fala = recognizer.listen(source)
 
