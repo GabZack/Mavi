@@ -3,11 +3,16 @@ import ctypes
 def volume(passo,nivel= None):
     if passo == "aumentar":
         tecla = 0xAF
-        rep = 5
+        if nivel == None:
+            rep = 5
+        else:
+            rep = nivel * 5
     elif passo == "diminuir":
         tecla = 0xAE
-        rep = 5
-
+        if nivel == None:
+            rep = 5
+        else:
+            rep = nivel * 5
     elif passo == "exato":
         for i in range (50):
             ctypes.windll.user32.keybd_event(0xAE,0,0,0)
@@ -22,5 +27,5 @@ def volume(passo,nivel= None):
 
 
 if __name__ == "__main__":
-    volume(passo= "aumentar")
+    volume(passo= "diminuir", nivel=3)
     
