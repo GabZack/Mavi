@@ -59,4 +59,4 @@ def perguntar(frase):
 
 
 if __name__ == "__main__":
-    print(perguntar(Ouvir.ouvir_microfone()))
+    print(perguntar(Ouvir.ouvir_microfone(liberar= True)))
