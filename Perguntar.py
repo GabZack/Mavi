@@ -75,7 +75,7 @@ def perguntar(frase):
                     }
                 ]
             )
-        if resposta.choices[0].message.tool_calls != None:
+        if resposta.choices[0].message.tool_calls is not None:
             if resposta.choices[0].message.tool_calls[0].function.name == "Abrir":
                 dicionario_abrir = json.loads( resposta.choices[0].message.tool_calls[0].function.arguments)
                 Abrir.abrir(acesso=dicionario_abrir["acesso"])
