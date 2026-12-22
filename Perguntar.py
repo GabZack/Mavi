@@ -2,6 +2,7 @@ import Ouvir
 from dotenv import load_dotenv
 from groq import Groq
 import Abrir
+import Volume
 import json
 
 load_dotenv()
@@ -44,14 +45,44 @@ def perguntar(frase):
                                 "required":
                                     ["acesso"]                    }
                         }
+                    },
+                    {
+                        "type": "function",
+                        "function": {
+                            "name": "Volume",
+                            "description": "Use this tool when "
+                            "it's necessary to change the volume",
+                            "parameters":{
+                                "type": "object",
+                                "properties":{
+                                    "passo":{
+                                        "description": "passo means if the user wants to"
+                                        " increase or decrease the volume, or that can exato"
+                                        "that means the exactly number",
+                                        "enum": ["aumentar","diminuir","exato"],
+                                        "type": "string"
+                                    },
+                                    "nivel":{
+                                        "description": "nivel is a exactly mark in the volume "
+                                        ",that can be 0 to 10",
+                                        "type":"integer"
+                                    },
+                                },
+                                "required": 
+                                    ["passo"]
+                            }
+                        }
                     }
                 ]
             )
         if resposta.choices[0].message.tool_calls != None:
             if resposta.choices[0].message.tool_calls[0].function.name == "Abrir":
-                dicionario = json.loads( resposta.choices[0].message.tool_calls[0].function.arguments)
-                Abrir.abrir(acesso=dicionario["acesso"])
-                return "Abrindo "+ dicionario["acesso"]
+                dicionario_abrir = json.loads( resposta.choices[0].message.tool_calls[0].function.arguments)
+                Abrir.abrir(acesso=dicionario_abrir["acesso"])
+                return "Abrindo "+ dicionario_abrir["acesso"]
+            dicionario_volume = json.loads(resposta.choices[0].message.tool_calls[0].function.arguments)
+            Volume.volume(passo = dicionario_volume["passo"], nivel = dicionario_volume.get("nivel"))
+            return "Ajustando Volume"
         return limpar(resposta.choices[0].message.content)
     else:
         return "Houve um problema de conexão, por favor, espere e tente novamente mais tarde!"
