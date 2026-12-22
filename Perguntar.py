@@ -56,15 +56,15 @@ def perguntar(frase):
                                 "type": "object",
                                 "properties":{
                                     "passo":{
-                                        "description": "passo means if the user wants to"
-                                        " increase or decrease the volume, or that can exato"
-                                        "that means the exactly number",
+                                        "description": "passo means if the user wants to "
+                                        "increase or decrease the volume, or it can be exato, "
+                                        "which means an exact number",
                                         "enum": ["aumentar","diminuir","exato"],
                                         "type": "string"
                                     },
                                     "nivel":{
-                                        "description": "nivel is a exactly mark in the volume "
-                                        ",that can be 0 to 10",
+                                        "description": "nivel is an exact mark in the volume, "
+                                        "that can be from 0 to 10, or how many levels to increase or decrease",
                                         "type":"integer"
                                     },
                                 },
