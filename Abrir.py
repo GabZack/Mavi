@@ -29,10 +29,9 @@ def abrir(acesso):
                     abriu = True
     if abriu:
         menor = min(programas_nomes, key = len)
-        posiçao_menor = programas_nomes.index(menor)
-        os.startfile(programas_caminho[posiçao_menor])
-    
-    if abriu == False:
+        posicao_menor = programas_nomes.index(menor)
+        os.startfile(programas_caminho[posicao_menor])
+    else:
         acesso = acesso.replace(" ","+")
         webbrowser.open(
             "https://duckduckgo.com/?q=! "
