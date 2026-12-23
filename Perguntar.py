@@ -10,8 +10,9 @@ cliente = Groq()
 with open("prompt.txt", "r", encoding="utf-8") as arquivo:
     regras = arquivo.read()
 
+
 def limpar(limpeza):
-    limpeza = limpeza.replace("*","")
+    limpeza = limpeza.replace("*", "")
     return limpeza
 
 
@@ -22,8 +23,8 @@ def perguntar(frase):
             messages=[{"role": "system", "content": regras},
                     {"role": "user", "content": frase}
                         ],
-            tools=[ 
-                    {   
+            tools=[
+                    {
                         "type": "browser_search"
                     },
                     {
@@ -35,15 +36,16 @@ def perguntar(frase):
                             " or an app on the computer",
                             "parameters": {
                                 "type": "object",
-                                "properties":{
-                                    "acesso":{
-                                    "description": "acesso is the name of the website or app "
-                                    "that is going to be opened",
-                                    "type": "string"
+                                "properties": {
+                                    "acesso": {
+                                        "description": "acesso is the name of the website or app "
+                                        "that is going to be opened",
+                                        "type": "string"
                                     }
                                 },
                                 "required":
-                                    ["acesso"]                    }
+                                ["acesso"]
+                            }
                         }
                     },
                     {
@@ -52,23 +54,23 @@ def perguntar(frase):
                             "name": "Volume",
                             "description": "Use this tool when "
                             "it's necessary to change the volume",
-                            "parameters":{
+                            "parameters": {
                                 "type": "object",
-                                "properties":{
-                                    "passo":{
+                                "properties": {
+                                    "passo": {
                                         "description": "passo means if the user wants to "
                                         "increase or decrease the volume, or it can be exato, "
                                         "which means an exact number",
-                                        "enum": ["aumentar","diminuir","exato"],
+                                        "enum": ["aumentar", "diminuir", "exato"],
                                         "type": "string"
                                     },
-                                    "nivel":{
+                                    "nivel": {
                                         "description": "nivel is an exact mark in the volume, "
                                         "that can be from 0 to 10, or how many levels to increase or decrease",
-                                        "type":"integer"
+                                        "type": "integer"
                                     },
                                 },
-                                "required": 
+                                "required":
                                     ["passo"]
                             }
                         }
@@ -77,17 +79,16 @@ def perguntar(frase):
             )
         if resposta.choices[0].message.tool_calls is not None:
             if resposta.choices[0].message.tool_calls[0].function.name == "Abrir":
-                dicionario_abrir = json.loads( resposta.choices[0].message.tool_calls[0].function.arguments)
+                dicionario_abrir = json.loads(resposta.choices[0].message.tool_calls[0].function.arguments)
                 Abrir.abrir(acesso=dicionario_abrir["acesso"])
-                return "Abrindo "+ dicionario_abrir["acesso"]
+                return "Abrindo " + dicionario_abrir["acesso"]
             dicionario_volume = json.loads(resposta.choices[0].message.tool_calls[0].function.arguments)
-            Volume.volume(passo = dicionario_volume["passo"], nivel = dicionario_volume.get("nivel"))
-            return "Ajustando Volume"
+            Volume.volume(passo=dicionario_volume["passo"], nivel=dicionario_volume.get("nivel"))
+            return "Ajustando volume"
         return limpar(resposta.choices[0].message.content)
     else:
         return "Houve um problema de conexão, por favor, espere e tente novamente mais tarde!"
 
 
-
 if __name__ == "__main__":
-    print(perguntar(Ouvir.ouvir_microfone(liberar= True)))
+    print(perguntar(Ouvir.ouvir_microfone(liberar=True)))
