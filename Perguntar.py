@@ -89,7 +89,7 @@ def perguntar(frase):
                 return "Ajustando volume"
             return limpar(resposta.choices[0].message.content)
         else:
-            return "Houve um problema de conexão, por favor, espere e tente novamente mais tarde!"
+            return ""
     except RateLimitError:
         return "Acabaram seus tokens do dia"
     except APIConnectionError:
