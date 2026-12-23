@@ -4,11 +4,14 @@ from groq import Groq, RateLimitError, APIConnectionError, APIError
 import Abrir
 import Volume
 import json
+import os
 
 
 load_dotenv()
 cliente = Groq()
-with open("prompt.txt", "r", encoding="utf-8") as arquivo:
+pasta = os.path.dirname(__file__)
+pasta_entrada = os.path.join(pasta, "prompt.txt")
+with open(pasta_entrada, "r", encoding="utf-8") as arquivo:
     regras = arquivo.read()
 
 
