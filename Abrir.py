@@ -20,12 +20,16 @@ def abrir(acesso):
             if os.path.isdir(os.path.join(data, item)):
                 pasta = os.listdir(os.path.join(data, item))
                 for arquivo in pasta:
+                    if not arquivo.lower().endswith(".lnk"):
+                        continue
                     if acesso in arquivo.lower():
                         programas_nomes.append(arquivo.lower())
                         caminho_pasta = os.path.join(data, item, arquivo)
                         programas_caminho.append(caminho_pasta)
                         abriu = True
             else:
+                if not item.lower().endswith(".lnk"):
+                    continue
                 if acesso in item.lower():
                     programas_nomes.append(item.lower())
                     caminho_nao_pasta = os.path.join(data, item)
