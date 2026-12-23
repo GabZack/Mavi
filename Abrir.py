@@ -9,6 +9,8 @@ datas = [caminho_todo_programdata, caminho_todo_appdata]
 
 
 def abrir(acesso):
+    if acesso == "":
+        return
     programas_nomes = []
     programas_caminho = []
     abriu = False
@@ -42,4 +44,4 @@ def abrir(acesso):
 
 
 if __name__ == "__main__":
-    abrir(acesso="opera")
+    abrir(acesso="Visual")
