@@ -1,5 +1,7 @@
 import speech_recognition as sr
 import Falar
+
+
 def ouvir_microfone(liberar):
     recognizer = sr.Recognizer()
     while True:
@@ -19,7 +21,7 @@ def ouvir_microfone(liberar):
                     Falar.falar(texto="Não entendi o que você falou, por favor repita!")
         except sr.RequestError:
             if liberar:
-                Falar.falar(texto="Ops, Houve um problema no google, Por favor, tente novamente mais tarde")
+                Falar.falar(texto="Ops, houve um problema no Google, por favor, tente novamente mais tarde")
             return ""
 
 

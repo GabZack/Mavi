@@ -13,5 +13,3 @@ if __name__ == "__main__":
         if pedido_bruto == "mavi desligar" or pedido_bruto == "desligar":
             break
         Falar.falar(texto=Perguntar.perguntar(pedido_bruto))
-
- 
