@@ -2,14 +2,14 @@
 
 **Project under development**
 
-Mavi is a voice assistant written in Python. It listens to what you say, asks Groq, and speaks the answer out loud or Groq recognizes if it's a command ordering to open an app or a website.
+Mavi is a voice assistant written in Python. It listens to what you say and asks Groq. Then Mavi speaks the answer out loud or, if Groq recognizes a command, opens an app or a website, or changes the volume.
 
 ## How it works
 
 1. When you run `Mavi.py`, Mavi starts asleep and listens to everything that is said.
 2. Mavi wakes up when you say "Mavi" and plays a beep.
 3. Your speech is converted to text by Google's speech recognition.
-4. The text is sent to Groq, which answers with a text answer (it can search the internet), or running a command (opening apps or websites).
+4. The text is sent to Groq, which either gives a text answer (it can search the internet) or runs a command, such as opening apps or websites, or changing the volume.
 5. The answer is cleaned and read out loud with a Portuguese (Brazil) Windows voice.
 
 Everything you say is sent to Google, and the question is sent to Groq, so an internet connection is required.
